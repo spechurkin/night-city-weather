@@ -1,0 +1,237 @@
+{
+  "NCW": {
+    "Title": "Night City Weather",
+    "Panel": {
+      "CurrentWeather": "Current Weather",
+      "NoWeather": "No weather rolled yet.",
+      "RollDaily": "Roll Weather",
+      "RollStrange": "Roll Strange Weather",
+      "ManualCondition": "Set condition manually",
+      "ApplyCondition": "Apply",
+      "SyncNow": "Sync to Calendars",
+      "SetupCalendaria": "Install Calendaria Zone & Presets",
+      "SetupMiniCalendar": "Install Mini Calendar Biome",
+      "Season": "Season",
+      "Temperature": "Temperature",
+      "Duration": "Duration",
+      "SecondaryCondition": "Also",
+      "ActiveIntegrations": "Detected integrations",
+      "NoIntegrations": "Standalone (core world clock)",
+      "GearHint": "Protective gear: Nasal Filters, Anti-Smog Mask, Radiation Suit, Umbrella (10eb), Militech Tactical Umbrella (1,000eb), Jacket Linings (500eb).",
+      "Rolls": "Rolls: Temp 1d6={temp}, Cond 1d6={condition}",
+      "RollsStrange": "Rolls: Temp 1d6={temp}, Cond 1d6={condition}, Strange 1d10={strange}",
+      "OverriddenTemp": "Overrides seasonal temperature"
+    },
+    "Chat": {
+      "Header": "Night City Weather",
+      "Subheader": "107.3 Morro Rock Radio — {season}",
+      "TempLabel": "Temperature",
+      "DurationLabel": "Duration",
+      "SecondaryLabel": "Background weather",
+      "RuleLabel": "Rules",
+      "GearLabel": "Protection",
+      "GearText": "Umbrellas and Waterproof Jacket Lining block Acid Rain ablation and grant +2 vs. Blood Rain. Hot/Cold Jacket Linings protect against Exposure.",
+      "StrangeBadge": "Strange Weather",
+      "TempOverridden": "Temperature overridden",
+      "BloodRainAcid": "1d6={roll} (1–3): acts like Acid Rain (ablate all worn armor by 1 SP per full minute exposed).",
+      "BloodRainBiotoxin": "1d6={roll} (4–6): once per minute, exposed targets without protection suffer a Vial of Biotoxin (CP:R p. 355).",
+      "RadioactiveBursts": "Radioactive wind bursts last {rounds}.",
+      "BlackoutBlocks": "Outage covers {blocks}."
+    },
+    "Seasons": {
+      "winter": "Winter (Dec–Feb)",
+      "spring": "Spring (Mar–May)",
+      "summer": "Summer (Jun–Aug)",
+      "autumn": "Autumn (Sep–Nov)"
+    },
+    "TempBands": {
+      "cold": {
+        "name": "Cold",
+        "rule": "Below normal tolerance limits. Spending most of the day outside or in an unheated space without protective gear causes Exposure damage (CP:R p. 181)."
+      },
+      "cool": {
+        "name": "Cool",
+        "rule": "Fairly comfortable, maybe a touch chilly."
+      },
+      "warm": {
+        "name": "Warm",
+        "rule": "Fairly comfortable, maybe a touch muggy."
+      },
+      "hot": {
+        "name": "Hot",
+        "rule": "Increase any preexisting Armor Penalty to REF, DEX, and MOVE by 1 (e.g., -2 becomes -3)."
+      }
+    },
+    "Conditions": {
+      "clear": {
+        "name": "Clear",
+        "rule": "Clear skies over Night City (as clear as the smog lets them get). No weather penalties."
+      },
+      "overcast": {
+        "name": "Overcast",
+        "rule": "Thick cloud cover and yellowish haze. No weather penalties."
+      },
+      "lightRain": {
+        "name": "Light Rain",
+        "rule": "Does not reduce visibility, but makes surfaces slick. Optional -1 penalty to relevant Skill Checks (e.g., Athletics on slippery fences, Drive Land Vehicle maneuvers)."
+      },
+      "lightRainSleet": {
+        "name": "Light Rain / Sleet",
+        "rule": "Light rain (or sleet in cold weather) does not reduce visibility, but makes surfaces slick. Optional -1 penalty to relevant Skill Checks."
+      },
+      "heavyRain": {
+        "name": "Heavy Rain",
+        "rule": "Makes surfaces slick and reduces visibility. Optional -2 penalty to relevant Skill Checks, including Perception (sight) and ranged attacks at a distance."
+      },
+      "heavyRainSleet": {
+        "name": "Heavy Rain / Sleet",
+        "rule": "Heavy rain (or sleet in cold weather) makes surfaces slick and reduces visibility. Optional -2 penalty to relevant Skill Checks, including Perception (sight) and ranged attacks at a distance."
+      },
+      "radioactiveWindstorm": {
+        "name": "Radioactive Windstorm",
+        "rule": "Anyone exposed without a Radiation Suit or equivalent suffers high-level radiation (CP:R p. 181). Bursts begin at the GM's discretion and last 1d6 rounds."
+      },
+      "ashStorm": {
+        "name": "Ash Storm",
+        "rule": "Over 1 minute without Nasal Filters or Anti-Smog Mask: treated as Vial of Poison (CP:R p. 355) plus Foreign Object Critical Injury (no initial Bonus Damage; cannot be tended until out of the storm). Optional -2 to relevant Skill Checks."
+      },
+      "flooding": {
+        "name": "Flooding",
+        "rule": "Seawater seeps up through destabilized fill. Streets flood a few inches; basements and tunnels can fill deeply (wading uses 'other form of movement', CP:R p. 169)."
+      },
+      "bloodRain": {
+        "name": "Blood Rain",
+        "rule": "Roll 1d6: 1–3 acts like Acid Rain; 4–6 once per minute exposes unprotected targets to a Vial of Biotoxin (CP:R p. 355). Optional -1 to relevant Skill Checks, including Perception and ranged attacks."
+      },
+      "acidRain": {
+        "name": "Acid Rain",
+        "rule": "Highly corrosive storm. For each full minute spent exposed without protection, ablate all worn armor by 1 SP."
+      },
+      "deadlyThunderstorm": {
+        "name": "Deadly Thunderstorm",
+        "rule": "Every 10 minutes, roll 1d6: on 4–6, lightning strikes the tallest nearby structure (or tallest character / two-handed metal weapon). Connected targets (e.g., grappled) are both hit for 6d6 damage plus flashbang effect (CP:R p. 346). Optional -2 to relevant Skill Checks."
+      },
+      "inversionSmog": {
+        "name": "Inversion Smog",
+        "rule": "Over 1 minute without Nasal Filters or Anti-Smog Mask: treated as Vial of Poison (CP:R p. 355). Optional -4 penalty to relevant Skill Checks, including Perception (sight) and ranged attacks."
+      },
+      "coldSnap": {
+        "name": "Cold Snap",
+        "rule": "Drops below freezing, overriding rolled temperature. Exposure rules apply (CP:R p. 181). Black ice forms everywhere: optional -2 to relevant Skill Checks on icy surfaces."
+      },
+      "heatWave": {
+        "name": "Heat Wave",
+        "rule": "Temperatures spike into 100–110°F (38–43°C+), overriding rolled temperature. Exposure rules apply (CP:R p. 181). Increase any preexisting Armor Penalty to REF, DEX, and MOVE by 2 (e.g., -2 becomes -4)."
+      },
+      "dustStorm": {
+        "name": "Dust Storm",
+        "rule": "Over 5 minutes without Nasal Filters or Anti-Smog Mask: suffer Foreign Object Critical Injury (no initial Bonus Damage; cannot be tended until out of the storm). Optional -2 to relevant Skill Checks."
+      },
+      "blackout": {
+        "name": "Blackout",
+        "rule": "Power, CitiNet, and comms fail across 1d10 blocks/zones centered on the crew. Buildings without generators lose power; Agents cannot call or reach the Data Pool."
+      }
+    },
+    "Units": {
+      "minutes": {
+        "one": "{count} minute",
+        "other": "{count} minutes"
+      },
+      "hours": {
+        "one": "{count} hour",
+        "other": "{count} hours"
+      },
+      "days": {
+        "one": "{count} day",
+        "other": "{count} days"
+      },
+      "rounds": {
+        "one": "{count} round",
+        "other": "{count} rounds"
+      },
+      "blocks": {
+        "one": "{count} block/zone",
+        "other": "{count} blocks/zones"
+      }
+    },
+    "Settings": {
+      "AutoRoll": {
+        "Name": "Auto-roll weather on new day",
+        "Hint": "Automatically roll Night City weather when the in-game date advances to a new day (GM only)."
+      },
+      "PostToChat": {
+        "Name": "Post weather to chat",
+        "Hint": "Send a weather card with rules whenever new weather is rolled or applied."
+      },
+      "WhisperGm": {
+        "Name": "Whisper weather to GM",
+        "Hint": "Only send automatic/rolled weather chat cards to GMs."
+      },
+      "SyncSceneFx": {
+        "Name": "Sync core scene weather FX",
+        "Hint": "Apply matching Foundry / calendar weather effect IDs to the active scene."
+      },
+      "SyncCalendaria": {
+        "Name": "Sync with Calendaria",
+        "Hint": "Push rolled Night City weather directly to Calendaria when active."
+      },
+      "AutoSetupCalendaria": {
+        "Name": "Auto-install Calendaria presets & zone",
+        "Hint": "On ready, register Night City custom presets and the 'Night City' climate zone in Calendaria if missing."
+      },
+      "SyncMiniCalendar": {
+        "Name": "Sync with Mini Calendar",
+        "Hint": "Push rolled Night City weather overrides to Mini Calendar (wgtgm-mini-calendar) when active."
+      },
+      "SyncSimpleTimekeeping": {
+        "Name": "Sync with Simple Timekeeping",
+        "Hint": "Update the Simple Timekeeping & Calendar weather badge when active."
+      },
+      "RollSecondaryOnStrange": {
+        "Name": "Roll background weather during Strange Weather",
+        "Hint": "Implements the optional DLC rule to roll a secondary normal condition alongside a Strange Weather event."
+      },
+      "TempUnit": {
+        "Name": "Temperature unit",
+        "Hint": "How temperatures are displayed in the panel and chat cards.",
+        "Celsius": "Celsius (°C)",
+        "Fahrenheit": "Fahrenheit (°F)",
+        "Both": "Both (°C / °F)"
+      },
+      "FallbackMonth": {
+        "Name": "Fallback month (standalone)",
+        "Hint": "Used when no calendar module reports the current month (1 = Jan, 12 = Dec)."
+      },
+      "OpenPanel": {
+        "Name": "Night City Weather Control",
+        "Label": "Open Weather Panel",
+        "Hint": "Roll, override, sync, and install calendar presets for Night City Weather."
+      }
+    },
+    "Controls": {
+      "ToolTitle": "Night City Weather"
+    },
+    "Calendaria": {
+      "ZoneName": "Night City",
+      "ZoneDescription": "Unstable coastal climate of Night City (Cyberpunk RED, 2045). Acid rain, inversion smog, ash storms, blood rain, and heat waves."
+    },
+    "Notifications": {
+      "GmOnly": "Only the GM can change Night City weather.",
+      "CalendariaUnavailable": "Calendaria is not active or its API is unavailable.",
+      "CalendariaInstalled": "Calendaria setup complete: {presets} presets added, zone '{zone}' ready.",
+      "CalendariaZoneExists": "Calendaria zone '{zone}' already exists ({presets} new presets added).",
+      "MiniCalendarUnavailable": "Mini Calendar (wgtgm-mini-calendar) is not active.",
+      "MiniCalendarInstalled": "Night City custom biome installed in Mini Calendar. Select 'Custom' biome in Mini Calendar's Weather Config.",
+      "Synced": "Night City weather synced to active integrations.",
+      "Applied": "Night City weather set to: {condition} ({temp})."
+    },
+    "Integrations": {
+      "calendaria": "Calendaria",
+      "wgtgm-mini-calendar": "Mini Calendar",
+      "simple-timekeeping": "Simple Timekeeping & Calendar",
+      "seasons-and-stars": "Seasons & Stars",
+      "foundryvtt-simple-calendar-reborn": "Simple Calendar Reborn",
+      "foundryvtt-simple-calendar": "Simple Calendar"
+    }
+  }
+}

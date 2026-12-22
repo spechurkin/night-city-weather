@@ -1,0 +1,110 @@
+name: Build module
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+    branches:
+      - 'master'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Validate tag, version, and branch
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [[ ! "$TAG" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "Invalid version tag: $TAG" >&2
+            exit 1
+          fi
+
+          version=$(node -p "JSON.parse(require('node:fs').readFileSync('package.json', 'utf8')).version")
+          if [[ "$TAG" != "$version" ]]; then
+            echo "Tag $TAG does not match package.json version $version" >&2
+            exit 1
+          fi
+
+          default_branch=$(git ls-remote --symref origin HEAD | awk '/^ref:/ {sub(/^refs\/heads\//, "", $2); print $2; exit}')
+          if [[ "$default_branch" != "main" && "$default_branch" != "master" ]]; then
+            echo "Default branch must be main or master (got: ${default_branch:-<unknown>})" >&2
+            exit 1
+          fi
+
+          git fetch --no-tags origin "+refs/heads/$default_branch:refs/remotes/origin/$default_branch"
+          commit=$(git rev-parse --verify "HEAD^{commit}")
+          if ! git merge-base --is-ancestor "$commit" "refs/remotes/origin/$default_branch"; then
+            echo "Tag $TAG ($commit) does not point to a commit on $default_branch" >&2
+            exit 1
+          fi
+
+      - name: Run tests
+        run: npm test
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Sync manifest and package module
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(node -p "JSON.parse(require('node:fs').readFileSync('package.json', 'utf8')).version")
+          if [[ ! "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ || "$TAG" != "$version" ]]; then
+            echo "Tag $TAG must match semver version in package.json: $version" >&2
+            exit 1
+          fi
+
+          repo_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          release_url="$repo_url/releases/download/$version"
+          jq --arg version "$version" --arg repo_url "$repo_url" --arg release_url "$release_url" \
+            '((.download // "") | contains("[version]")) as $download_has_placeholder |
+             walk(if type == "string" then gsub("\\[version\\]"; $version) else . end) |
+             .version = $version | .url = $repo_url | .manifest = ($release_url + "/module.json") |
+             if $download_has_placeholder then . else .download = ($release_url + "/night-city-weather.zip") end' \
+            module.json > module.json.tmp
+          mv module.json.tmp module.json
+
+          zip -r night-city-weather.zip module.json lang scripts styles templates
+
+      - name: Upload build
+        uses: actions/upload-artifact@v7
+        with:
+          name: night-city-weather-${{ github.ref_name }}
+          path: night-city-weather.zip
+          if-no-files-found: error
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release edit "$TAG" --title "Release $TAG"
+            gh release upload "$TAG" module.json night-city-weather.zip --clobber
+          else
+            gh release create "$TAG" module.json night-city-weather.zip \
+              --verify-tag --title "Release $TAG" --generate-notes
+          fi

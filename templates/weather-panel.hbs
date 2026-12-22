@@ -1,0 +1,112 @@
+<div class="ncw-container">
+    {{#if weather}}
+        <section class="ncw-current" style="--ncw-accent: {{weather.color}};">
+            <header class="ncw-current-header">
+                <i class="{{weather.icon}} ncw-icon" aria-hidden="true"></i>
+                <div class="ncw-title-block">
+                    <h3>{{weather.name}}</h3>
+                    <span class="ncw-season">{{weather.seasonName}}</span>
+                </div>
+                {{#if weather.isStrange}}
+                    <span class="ncw-badge">{{localize "NCW.Chat.StrangeBadge"}}</span>
+                {{/if}}
+            </header>
+
+            <div class="ncw-stats">
+                <div class="ncw-stat">
+                    <span class="ncw-label">{{localize "NCW.Panel.Temperature"}}</span>
+                    <strong>{{weather.temp}} ({{weather.tempBandName}})</strong>
+                </div>
+                {{#if weather.duration}}
+                    <div class="ncw-stat">
+                        <span class="ncw-label">{{localize "NCW.Panel.Duration"}}</span>
+                        <strong>{{weather.duration}}</strong>
+                    </div>
+                {{/if}}
+                {{#if weather.secondaryName}}
+                    <div class="ncw-stat">
+                        <span class="ncw-label">{{localize "NCW.Panel.SecondaryCondition"}}</span>
+                        <strong>{{weather.secondaryName}}</strong>
+                    </div>
+                {{/if}}
+            </div>
+
+            {{#if weather.tempOverridden}}
+                <p class="ncw-note">{{localize "NCW.Panel.OverriddenTemp"}}</p>
+            {{/if}}
+
+            <p class="ncw-rule">{{weather.rule}}</p>
+            {{#if weather.extrasLines.length}}
+                <ul class="ncw-extras">
+                    {{#each weather.extrasLines}}
+                        <li>{{this}}</li>
+                    {{/each}}
+                </ul>
+            {{/if}}
+            <p class="ncw-temp-rule">{{weather.tempBandRule}}</p>
+
+            {{#if weather.rollsText}}
+                <p class="ncw-rolls">{{weather.rollsText}}</p>
+            {{/if}}
+        </section>
+    {{else}}
+        <p class="ncw-empty">{{localize "NCW.Panel.NoWeather"}}</p>
+    {{/if}}
+
+    {{#if isGM}}
+        <section class="ncw-controls">
+            <div class="ncw-btn-row">
+                <button type="button" data-action="rollDaily">
+                    <i class="fas fa-dice-d6" aria-hidden="true"></i>
+                    {{localize "NCW.Panel.RollDaily"}}
+                </button>
+                <button type="button" data-action="rollStrange">
+                    <i class="fas fa-radiation" aria-hidden="true"></i>
+                    {{localize "NCW.Panel.RollStrange"}}
+                </button>
+            </div>
+
+            <div class="ncw-manual-row">
+                <select name="ncw-condition" aria-label="{{localize 'NCW.Panel.ManualCondition'}}">
+                    {{#each conditions}}
+                        <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>
+                    {{/each}}
+                </select>
+                <button type="button" data-action="applyManual">{{localize "NCW.Panel.ApplyCondition"}}</button>
+            </div>
+
+            <div class="ncw-btn-stack">
+                <button type="button" data-action="syncNow">
+                    <i class="fas fa-sync" aria-hidden="true"></i>
+                    {{localize "NCW.Panel.SyncNow"}}
+                </button>
+                {{#if hasCalendaria}}
+                    <button type="button" data-action="setupCalendaria">
+                        <i class="fas fa-calendar-plus" aria-hidden="true"></i>
+                        {{localize "NCW.Panel.SetupCalendaria"}}
+                    </button>
+                {{/if}}
+                {{#if hasMiniCalendar}}
+                    <button type="button" data-action="setupMiniCalendar">
+                        <i class="fas fa-draw-polygon" aria-hidden="true"></i>
+                        {{localize "NCW.Panel.SetupMiniCalendar"}}
+                    </button>
+                {{/if}}
+            </div>
+        </section>
+    {{/if}}
+
+    <footer class="ncw-footer">
+        <div class="ncw-integrations">
+            <span class="ncw-label">{{localize "NCW.Panel.ActiveIntegrations"}}:</span>
+            {{#if integrations.length}}
+                {{#each integrations}}
+                    <span class="ncw-chip">{{this}}</span>
+                {{/each}}
+            {{else}}
+                <span class="ncw-chip ncw-chip-muted">{{localize "NCW.Panel.NoIntegrations"}}</span>
+            {{/if}}
+        </div>
+        <p class="ncw-gear">{{localize "NCW.Panel.GearHint"}}</p>
+    </footer>
+</div>

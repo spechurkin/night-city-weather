@@ -1,0 +1,48 @@
+{
+  "id": "night-city-weather",
+  "title": "Night City Weather",
+  "description": "Night City weather generator and integration layer for Cyberpunk RED - Core (Foundry V12–V13), based on the Night City Weather DLC.",
+  "version": "[version]",
+  "authors": [
+    {
+      "name": "HoloLight17"
+    }
+  ],
+  "compatibility": {
+    "minimum": "12",
+    "verified": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "cyberpunk-red-core",
+        "type": "system",
+        "compatibility": {
+          "minimum": "0.89.0",
+          "verified": "0.93.2"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/night-city-weather.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "ru",
+      "name": "Русский",
+      "path": "lang/ru.json"
+    }
+  ],
+  "url": "https://github.com/spechurkin/night-city-weather",
+  "manifest": "https://github.com/spechurkin/night-city-weather/releases/latest/download/module.json",
+  "download": "https://github.com/spechurkin/night-city-weather/releases/download/[version]/night-city-weather.zip"
+}

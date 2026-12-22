@@ -1,0 +1,270 @@
+.ncw-panel {
+    box-sizing: border-box;
+    --ncw-surface: #1e2127;
+    --ncw-card-bg: #16181d;
+    --ncw-control-bg: #2b2f38;
+    --ncw-control-hover: #363b47;
+    --ncw-border: rgba(255, 255, 255, 0.16);
+    --ncw-text: #f1f3f5;
+    --ncw-text-muted: #b8bec8;
+    background: var(--ncw-surface);
+    color: var(--ncw-text);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.ncw-panel .window-header {
+    background: #14161b;
+    color: var(--ncw-text);
+    border-bottom: 1px solid var(--ncw-border);
+}
+
+.ncw-panel .window-content {
+    padding: 0;
+    background: var(--ncw-surface);
+    color: var(--ncw-text);
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+}
+
+.ncw-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    box-sizing: border-box;
+    color: var(--ncw-text);
+}
+
+.ncw-current {
+    border-left: 4px solid var(--ncw-accent, #e63946);
+    background: var(--ncw-card-bg);
+    color: var(--ncw-text);
+    border-radius: 4px;
+    padding: 0.65rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.ncw-current-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.ncw-icon {
+    font-size: 1.5rem;
+    color: var(--ncw-accent, #e63946);
+    min-width: 1.8rem;
+    text-align: center;
+}
+
+.ncw-title-block {
+    flex: 1;
+    min-width: 0;
+}
+
+.ncw-title-block h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.2;
+    color: var(--ncw-text);
+    border: none;
+}
+
+.ncw-season {
+    font-size: 0.8rem;
+    color: var(--ncw-text-muted);
+}
+
+.ncw-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+    background: #c1292e;
+    color: #fff;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.ncw-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    font-size: 0.85rem;
+}
+
+.ncw-stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.ncw-label {
+    font-size: 0.72rem;
+    color: var(--ncw-text-muted);
+    text-transform: uppercase;
+}
+
+.ncw-rule,
+.ncw-temp-rule,
+.ncw-note,
+.ncw-rolls,
+.ncw-gear,
+.ncw-empty {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.35;
+}
+
+.ncw-temp-rule,
+.ncw-rolls,
+.ncw-gear {
+    color: var(--ncw-text-muted);
+}
+
+.ncw-note {
+    color: #ffd166;
+    font-weight: 600;
+}
+
+.ncw-extras {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.82rem;
+}
+
+.ncw-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.ncw-panel .ncw-controls button,
+.ncw-panel .ncw-controls select {
+    box-sizing: border-box;
+    height: auto;
+    min-height: 32px;
+    margin: 0;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.85rem;
+    line-height: 1.25;
+    color: var(--ncw-text);
+    background: var(--ncw-control-bg);
+    border: 1px solid var(--ncw-border);
+    border-radius: 4px;
+}
+
+.ncw-panel .ncw-controls button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    white-space: normal;
+    text-align: center;
+    cursor: pointer;
+}
+
+.ncw-panel .ncw-controls button:hover,
+.ncw-panel .ncw-controls button:focus-visible {
+    background: var(--ncw-control-hover);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: none;
+}
+
+.ncw-panel .ncw-controls button i {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.ncw-panel .ncw-controls select {
+    padding-right: 1.8rem;
+    cursor: pointer;
+    text-overflow: ellipsis;
+}
+
+.ncw-panel .ncw-controls select option {
+    background: var(--ncw-card-bg);
+    color: var(--ncw-text);
+}
+
+.ncw-btn-row,
+.ncw-manual-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+    align-items: stretch;
+}
+
+.ncw-btn-row > button,
+.ncw-manual-row > select,
+.ncw-manual-row > button,
+.ncw-btn-stack > button {
+    width: 100%;
+    min-width: 0;
+}
+
+.ncw-btn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.ncw-footer {
+    border-top: 1px solid var(--ncw-border);
+    padding-top: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.ncw-integrations {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.35rem;
+}
+
+.ncw-chip {
+    font-size: 0.72rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    background: rgba(230, 57, 70, 0.2);
+    border: 1px solid rgba(230, 57, 70, 0.45);
+    color: var(--ncw-text);
+}
+
+.ncw-chip-muted {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--ncw-text-muted);
+}
+
+.ncw-chat-card {
+    border-left: 4px solid var(--ncw-accent, #e63946);
+    padding: 0.45rem 0.6rem;
+    background: rgba(15, 17, 22, 0.1);
+}
+
+.ncw-chat-card .ncw-chat-header {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.3rem;
+}
+
+.ncw-chat-card .ncw-chat-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.ncw-chat-card .ncw-chat-sub {
+    font-size: 0.75rem;
+    opacity: 0.75;
+}
+
+.ncw-chat-card p {
+    margin: 0.22rem 0;
+    font-size: 0.84rem;
+}
